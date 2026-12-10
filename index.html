@@ -146,12 +146,71 @@
     }
     .logo { display: inline-flex; align-items: center; gap: .8rem; color: var(--ink); text-decoration: none; font: 600 .9375rem var(--font-sans); }
     .logo .logo-full { height: 2.4rem; }
+    /* "OpenModels.org" wordmark: heavy, tightly set navy type like the DEF logotype (one color) */
+    .wordmark {
+      display: inline-block;  /* keeps "OpenModels" and ".org" together */
+      font: 800 1.25rem/1 var(--font-sans);
+      letter-spacing: -0.035em;
+      color: var(--brand-navy);
+    }
     .logo-divider { width: 1px; height: 1.5rem; background: var(--line); }
 
     .menu { display: flex; gap: 2px; padding: 3px; background: var(--paper-2); border-radius: var(--radius); list-style: none; margin: 0; }
     .menu a { display: block; padding: .6rem .85rem; color: var(--text); text-decoration: none; border-radius: 2px; transition: background-color .15s, color .15s; }
     .menu a:hover { color: var(--ink); background: rgba(255, 255, 255, .6); }
     .menu a[aria-current="page"] { background: var(--white); color: var(--ink); box-shadow: 0 1px 2px rgba(13, 27, 59, .08); }
+
+    /* Dropdowns in the header menu (Educational materials, Download) */
+    .menu > li { position: relative; }
+    .dd > summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: .45rem;
+      padding: .6rem .85rem; border-radius: 2px; color: var(--text);
+      transition: background-color .15s, color .15s;
+    }
+    .dd > summary::-webkit-details-marker { display: none; }
+    .dd > summary::after {
+      content: ""; width: .38em; height: .38em;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: translateY(-.12em) rotate(45deg); transition: transform .2s;
+    }
+    .dd > summary:hover, .dd[open] > summary { background: var(--white); color: var(--ink); }
+    .dd[open] > summary::after { transform: translateY(.1em) rotate(-135deg); }
+    .dd-panel {
+      position: absolute; top: calc(100% + 10px); left: 0; z-index: 60;
+      min-width: 20rem; margin: 0; padding: .4rem; list-style: none;
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      box-shadow: 0 18px 40px -16px rgba(13, 27, 59, .28);
+    }
+    .menu .dd-panel a {
+      display: block; padding: .75rem .85rem; border-radius: 5px;
+      font: 500 .9375rem/1.3 var(--font-sans); text-transform: none; letter-spacing: 0;
+      color: var(--ink); background: none; box-shadow: none;
+      border-left: 2px solid transparent;
+    }
+    .menu .dd-panel a:hover { background: var(--paper); }
+    .menu .dd-panel a[aria-current="true"] { border-left-color: var(--accent); background: var(--paper); }
+    .dd-panel small { display: block; margin-top: .25rem; font: 500 .6875rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text); }
+
+    /* Phone menu */
+    .mnav { display: none; position: relative; justify-self: end; }
+    .mnav > summary {
+      list-style: none; cursor: pointer; padding: .65rem .9rem;
+      background: var(--paper-2); border-radius: var(--radius); color: var(--ink);
+    }
+    .mnav > summary::-webkit-details-marker { display: none; }
+    .mnav[open] > summary { background: var(--brand-navy); color: var(--white); }
+    .mnav-panel {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+      width: min(19rem, calc(100vw - 2rem));
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      box-shadow: 0 18px 40px -16px rgba(13, 27, 59, .3);
+      padding: .5rem; display: flex; flex-direction: column;
+    }
+    .mnav-panel p { margin: .6rem .6rem .25rem; color: var(--text); }
+    .mnav-panel a { padding: .75rem .6rem; color: var(--ink); text-decoration: none; border-radius: 5px; font-weight: 500; }
+    .mnav-panel a:hover, .mnav-panel a[aria-current="true"] { background: var(--paper); }
+    .mnav-panel .mnav-ext { border-top: 1px solid var(--line); margin-top: .4rem; border-radius: 0; }
 
 
     /* ============================================================
@@ -195,7 +254,7 @@
     /* Frosted "launch bar" centered at the bottom of the band */
     .launch {
       position: relative; z-index: 2;
-      width: min(calc(100% - 2.5rem), 52rem);
+      width: min(calc(100% - 2.5rem), 74rem);
       margin: 0 auto 2rem;
       display: flex; align-items: center; gap: 1.25rem;
       padding: .75rem .75rem .75rem 1rem;
@@ -216,6 +275,24 @@
     .launch-text strong { display: block; font: 400 1.125rem/1.3 var(--font-serif); color: var(--white); }
     .launch-text span { display: block; margin-top: .3rem; color: var(--overlay-lilac); }
     .launch-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+    /* Document toggle (segmented control) */
+    .doc-toggle {
+      flex: 1; min-width: 0;
+      display: flex; gap: 4px; padding: 4px;
+      background: rgba(182, 191, 247, .08);
+      border: 1px solid rgba(182, 191, 247, .22);
+      border-radius: 12px;
+    }
+    .seg {
+      flex: 1 1 auto; display: grid; place-items: center; text-align: center;
+      padding: .7rem .9rem; border-radius: 9px;
+      font: 500 .9rem/1.25 var(--font-sans);
+      text-wrap: balance;  /* even line breaks when a label has to wrap */
+      color: #C9CFDF; text-decoration: none;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .seg:hover { color: var(--white); background: rgba(182, 191, 247, .1); }
+    .seg[aria-current="true"] { background: var(--overlay-lilac); color: var(--brand-navy); }
     .lbtn {
       display: inline-flex; align-items: center; gap: .45rem;
       padding: .85rem 1.1rem; border-radius: 10px;
@@ -291,6 +368,58 @@
     .block-final { background: var(--brand-navy); border-left-color: var(--overlay-lilac); color: var(--text-dark); }
     .block-final h4 { color: var(--overlay-lilac); }
 
+    /* Document 2: layers of the stack */
+    .layers { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: 4px; }
+    .layer { background: var(--white); padding: 1.4rem 1.5rem 1.3rem; border-left: 2px solid var(--brand-sky); }
+    .layer-head { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1rem; }
+    .layer-head .num { font-size: .7rem; color: var(--brand-teal-deep); }
+    .layer h4 { margin: 0; font: 400 1.4rem/1.2 var(--font-serif); color: var(--ink); letter-spacing: -0.01em; }
+    .layer dl { margin: 0; display: grid; grid-template-columns: 1fr .8fr 1.45fr; gap: 1.25rem; }
+    .layer dt { margin-bottom: .35rem; font-size: .6875rem; color: var(--brand-teal-deep); }
+    .layer dd { margin: 0; font-size: .9375rem; line-height: 1.6; }
+
+    /* Document 2: deployment arrangements as chains of steps */
+    .flows { display: grid; gap: 4px; margin: 0 0 2.5rem; }
+    .flow { background: var(--white); padding: 1.4rem 1.5rem 1.3rem; border-left: 2px solid var(--accent); }
+    .flow h4 { margin: 0 0 .9rem; font: 400 1.4rem/1.2 var(--font-serif); color: var(--ink); }
+    .flow p { margin: 0; font-size: .9875rem; line-height: 1.6; }
+    .chain { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; align-items: center; row-gap: .6rem; }
+    .chain li {
+      position: relative;
+      padding: .5rem .7rem; border-radius: 4px;
+      background: var(--brand-navy); color: var(--white);
+      font-size: .75rem; line-height: 1.3; letter-spacing: .02em;
+    }
+    .chain li:last-child { background: var(--overlay-lilac); color: var(--brand-navy); }
+    .chain li + li { margin-left: 1.9rem; }
+    .chain li + li::before {
+      content: "→"; position: absolute; left: -1.45rem; top: 50%; transform: translateY(-50%);
+      color: var(--brand-teal-deep); font-size: 1rem;
+    }
+
+    /* Footnotes */
+    .doc-subhead sup, .footnotes { font-style: normal; }
+    .doc-subhead sup a { font: 600 .65em var(--font-sans); color: var(--brand-teal-deep); text-decoration: none; margin-left: .1em; }
+    .footnotes { margin: 2.5rem 0 0; padding: 1.25rem 0 0 1.25rem; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.6; color: var(--text); }
+    .footnotes li { margin-bottom: .5rem; }
+    .footnotes a { text-decoration: none; }
+
+    /* "Also in educational materials" link at the end of each document */
+    .next-doc {
+      margin-top: 2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--brand-navy); color: var(--white);
+      border-radius: 6px; text-decoration: none;
+      border: 1px solid transparent; transition: border-color .2s, transform .2s;
+    }
+    .next-doc:hover { border-color: var(--overlay-lilac); transform: translateY(-2px); }
+    .next-doc small { display: block; margin-bottom: .35rem; color: var(--overlay-lilac); font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em; }
+    .next-doc strong { font: 400 1.25rem/1.25 var(--font-serif); }
+    .next-doc svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--overlay-lilac); }
+    .next-doc:focus-visible { outline-color: var(--brand-navy); }
+    .doc[hidden] { display: none; }
+
     /* Download row with a double-outline pill button */
     .download {
       margin-top: 3rem; padding-top: 2rem;
@@ -322,6 +451,16 @@
     .footer-side { background: var(--brand-navy); color: var(--text-dark); padding: 2.5rem 2rem; display: flex; flex-direction: column; gap: 1.1rem; }
     .footer-side a { color: var(--white); text-decoration: none; display: inline-flex; gap: .5rem; }
     .footer-side a:hover { color: var(--overlay-lilac); }
+    /* "Support DEF" donation button */
+    .footer-side .support-btn {
+      align-self: flex-start;
+      margin-top: .5rem;
+      padding: .85rem 1.2rem;
+      background: var(--overlay-lilac); color: var(--brand-navy);
+      border-radius: 999px;
+      transition: background-color .15s ease;
+    }
+    .footer-side .support-btn:hover { background: var(--white); color: var(--brand-navy); }
     .footer-bar { background: var(--navy-2); color: #9AA3C0; }
     .footer-bar .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-top: 1rem; padding-bottom: 1rem; }
 
@@ -338,7 +477,8 @@
        ============================================================ */
     @media (max-width: 900px) {
       .site-header .container { grid-template-columns: 1fr auto; }
-      .site-header nav { display: none; }
+      .site-header .desk-nav { display: none; }
+      .mnav { display: block; }
     }
     @media (max-width: 760px) {
       .term-screen { font-size: 15px; line-height: 1.75; }
@@ -346,15 +486,19 @@
       .launch { width: calc(100% - 2rem); margin-bottom: 1rem; }
       .launch { flex-wrap: wrap; gap: .9rem; padding: 1rem; }
       .launch-text { flex-basis: calc(100% - 4.5rem); }
+      .doc-toggle { flex-basis: calc(100% - 4.5rem); }
+      .seg { font-size: .875rem; padding: .65rem .5rem; }
       .launch-actions { width: 100%; }
       .lbtn { flex: 1; justify-content: center; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-main { padding: 2rem 1.25rem; }
       .footer-side { padding: 2rem 1.25rem; }
       .compare, .steps { grid-template-columns: 1fr; }
+      .layer dl { grid-template-columns: 1fr; gap: .9rem; }
     }
     @media (max-width: 520px) {
       .logo .logo-full { height: 2.1rem; }
+      .wordmark { font-size: 1.125rem; }
       .logo { font-size: .875rem; gap: .6rem; }
       .doc-head .logo-icon { width: 2.25rem; }
       .block { padding: 1.3rem 1.25rem 1.1rem; }
@@ -365,7 +509,7 @@
       .js .reveal { opacity: 1; filter: none; transform: none; }
     }
     @media print {
-      .site-header, .hero, .site-footer, .download, .skip-link { display: none; }
+      .site-header, .hero, .site-footer, .download, .next-doc, .skip-link { display: none; }
       body { background: #fff; color: #000; }
       .block, .block-final { border: 0; padding: 0 0 1rem; background: none; color: #000; }
       .block-final h4 { color: #000; }
@@ -392,21 +536,50 @@
   <!-- ===================== HEADER ===================== -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="./" aria-label="DEF, OpenModels.org home">
-        <span class="logo-img logo-full" aria-hidden="true"></span>
-        <span class="logo-divider" aria-hidden="true"></span>
-        <span>OpenModels.org</span>
-      </a>
+      <!-- Site wordmark in DEF's heavy lettering style (text, not an image) -->
+      <a class="logo wordmark" href="./" aria-label="OpenModels.org home">OpenModels.org</a>
 
-      <!-- Segmented menu (hidden on small screens) -->
-      <nav aria-label="Main">
+      <!-- Segmented menu with two dropdowns (hidden on small screens).
+           To add a document: add a link in "Educational materials" (with
+           data-doc set to the new article's id) and one in "Download". -->
+      <nav class="desk-nav" aria-label="Main">
         <ul class="menu mono">
           <li><a href="#main" aria-current="page">Home</a></li>
-          <li><a href="#one-pager">One-pager</a></li>
-          <li><a href="DEF-Open-Models-One-Pager.pdf" download>Download</a></li>
+          <li>
+            <details class="dd">
+              <summary>Educational materials</summary>
+              <ul class="dd-panel">
+                <li><a href="#open-models" data-doc="open-models" data-scroll>Open Models in AI: What They Are and Why They Matter<small>December 2026</small></a></li>
+                <li><a href="#service-providers" data-doc="service-providers" data-scroll>Service Providers in the Open Model AI Stack<small>November 2026</small></a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="dd">
+              <summary>Download</summary>
+              <ul class="dd-panel">
+                <li><a href="DEF-Open-Models-One-Pager.pdf" download>Open Models in AI: What They Are and Why They Matter<small>PDF · 303 KB</small></a></li>
+                <li><a href="DEF-Open-Model-AI-Service-Providers.pdf" download>Service Providers in the Open Model AI Stack<small>PDF · 188 KB</small></a></li>
+              </ul>
+            </details>
+          </li>
           <li><a href="https://www.defieducationfund.org/">DEF ↗</a></li>
         </ul>
       </nav>
+
+      <!-- Menu for phones and small tablets (same links as above) -->
+      <details class="mnav">
+        <summary class="mono">Menu</summary>
+        <div class="mnav-panel">
+          <p class="mono">Educational materials</p>
+          <a href="#open-models" data-doc="open-models" data-scroll>Open Models in AI: What They Are and Why They Matter</a>
+          <a href="#service-providers" data-doc="service-providers" data-scroll>Service Providers in the Open Model AI Stack</a>
+          <p class="mono">Download</p>
+          <a href="DEF-Open-Models-One-Pager.pdf" download>Open Models in AI: What They Are and Why They Matter (PDF)</a>
+          <a href="DEF-Open-Model-AI-Service-Providers.pdf" download>Service Providers in the Open Model AI Stack (PDF)</a>
+          <a class="mnav-ext" href="https://www.defieducationfund.org/">DEF homepage ↗</a>
+        </div>
+      </details>
 
     </div>
   </header>
@@ -428,19 +601,20 @@
           <div class="term-screen" aria-hidden="true"><div class="term-ghost"><span class="tl" style="--i:0"><span class="tk-k">def</span> <span class="tk-f">open_models</span>():</span><span class="tl" style="--i:4"><span class="tk-k">return</span> <span class="tk-s">"""AI models whose trained weights are publicly available for others to download, run, adapt, or build on, including open source models. Many open models also share training data, code, or recipes. Open models differ from closed models, but still may be owned and licensed by their developer. An open model license may establish legal terms of use, but does not give the developer the ability to monitor or technically control how downloaded copies are run or used."""</span><span class="cursor"></span></span></div><div class="term-live"><span class="tl" style="--i:0"><span class="tk-k">def</span> <span class="tk-f">open_models</span>():</span><span class="tl" style="--i:4"><span class="tk-k">return</span> <span class="tk-s">"""AI models whose trained weights are publicly available for others to download, run, adapt, or build on, including open source models. Many open models also share training data, code, or recipes. Open models differ from closed models, but still may be owned and licensed by their developer. An open model license may establish legal terms of use, but does not give the developer the ability to monitor or technically control how downloaded copies are run or used."""</span><span class="cursor"></span></span></div></div>
         </div>
 
-        <!-- Launch bar: the one-pager title with two buttons -->
+        <!-- Launch bar: document toggle + Read and PDF buttons.
+             The buttons follow whichever document is selected. -->
         <div class="launch">
           <span class="icon-tile"><span class="logo-img logo-icon" role="img" aria-label="DEF logo"></span></span>
-          <div class="launch-text">
-            <strong>Open Models in AI: What They Are and Why They Matter</strong>
-            <span class="mono">One-pager · December 2026</span>
-          </div>
+          <nav class="doc-toggle" aria-label="Choose a document">
+            <a class="seg" href="#open-models" data-doc="open-models" aria-current="true">Open Models in AI: What They Are and Why They Matter</a>
+            <a class="seg" href="#service-providers" data-doc="service-providers" aria-current="false">Service Providers in the Open Model AI Stack</a>
+          </nav>
           <div class="launch-actions mono">
-            <a class="lbtn lbtn-solid" href="#one-pager" aria-label="Read the one-pager">Read
+            <a class="lbtn lbtn-solid" id="launch-read" href="#open-models" aria-label="Read the selected document">Read
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <!-- Download: the PDF sits next to index.html -->
-            <a class="lbtn lbtn-line" href="DEF-Open-Models-One-Pager.pdf" download aria-label="Download the one-pager PDF">PDF
+            <!-- Download: the PDFs sit next to index.html -->
+            <a class="lbtn lbtn-line" id="launch-pdf" href="DEF-Open-Models-One-Pager.pdf" download aria-label="Download the Open Models in AI: What They Are and Why They Matter PDF">PDF
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
             </a>
           </div>
@@ -448,12 +622,16 @@
       </div>
     </section>
 
-    <!-- ===================== ONE-PAGER ===================== -->
-    <section class="onepager" id="one-pager" aria-labelledby="doc-title">
+    <!-- ===================== EDUCATIONAL MATERIALS =====================
+         One <article class="doc"> per document. Only the selected one is
+         shown (without JavaScript, both show one after the other). -->
+    <section class="onepager" id="one-pager" aria-label="Educational materials">
       <div class="container">
-        <article class="read">
+
+        <!-- ===== DOCUMENT 1: Open Models in AI: What They Are and Why They Matter ===== -->
+        <article class="read doc" id="open-models" aria-labelledby="doc-title">
           <div class="reveal">
-            <div class="label mono"><span data-scramble>One-pager</span><span data-scramble>Open models in AI</span></div>
+            <div class="label mono"><span data-scramble>Educational materials</span><span data-scramble>Open models in AI</span></div>
             <div class="doc-head">
               <h2 id="doc-title">Open Models in AI: What They Are and Why They Matter</h2>
               <span class="logo-img logo-icon" aria-hidden="true"></span>
@@ -544,6 +722,150 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
             </a>
           </div>
+          <a class="next-doc reveal" href="#service-providers" data-doc="service-providers" data-scroll>
+            <span><small class="mono">Also in educational materials</small><strong>Service Providers in the Open Model AI Stack</strong></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <!-- ===== DOCUMENT 2: Service Providers in the Open Model AI Stack ===== -->
+        <article class="read doc" id="service-providers" aria-labelledby="doc2-title">
+          <div class="reveal">
+            <div class="label mono"><span data-scramble>Educational materials</span><span data-scramble>AI service providers</span></div>
+            <div class="doc-head">
+              <h2 id="doc2-title">Service Providers in the Open Model AI Stack</h2>
+              <span class="logo-img logo-icon" aria-hidden="true"></span>
+            </div>
+            <p class="doc-date mono">November 2026</p>
+            <p class="doc-subhead">Open models<sup><a href="#sp-fn1" id="sp-ref1" aria-label="Footnote 1">1</a></sup> can be distributed, hosted, and incorporated into applications by different organizations, or run independently by the end user. The central question for good policy is <strong>which actor operates each layer, what information it can access, and what it can control.</strong><sup><a href="#sp-fn2" id="sp-ref2" aria-label="Footnote 2">2</a></sup></p>
+          </div>
+
+          <section class="doc-section reveal" aria-labelledby="t1">
+            <h3 class="sec-title" id="t1"><span class="num mono">01</span>Layers of the open model AI stack</h3>
+          </section>
+          <!-- Each layer: name, then Function / Examples / Capabilities -->
+          <ol class="layers">
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">01</span><h4>Model developer or publisher</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Trains the model and publishes weights, documentation, and license terms.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>Amazon, Mistral AI, Nvidia</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Training data and methods, pre-release testing, what is published. No operational control over copies others download and run.</dd></div>
+              </dl>
+            </li>
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">02</span><h4>Model repository or distribution platform</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Stores weights, code, and documentation for download.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>Hugging Face, GitHub</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Access to files on its platform, remove files on its platform, require acceptance of license terms. Does not have control over downloaded copies.</dd></div>
+              </dl>
+            </li>
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">03</span><h4>Cloud or GPU infrastructure provider</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Rents computing hardware to the model operator.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>AWS, Microsoft Azure, Google Cloud, CoreWeave</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Infrastructure itself and customer accounts, including suspending accounts that violate its terms; not necessarily model prompts or responses.</dd></div>
+              </dl>
+            </li>
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">04</span><h4>Managed inference provider</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Loads and operates models and sells access through an API.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>Together AI, Fireworks AI, Amazon Bedrock, Microsoft Azure AI, Google Vertex AI</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Model serving, API access, and requests passing through its service.</dd></div>
+              </dl>
+            </li>
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">05</span><h4>API gateway or router</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Connects customers to multiple model hosting providers.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>OpenRouter</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Routing, provider selection, and gateway access. Prompts and responses pass through service, can screen or block them. Retention of prompts and accompanying meta data; may not operate model. A router may process prompts or responses to route or screen requests. Whether it retains content or metadata depends on its settings and terms. The upstream inference provider can have its own retention policy.</dd></div>
+              </dl>
+            </li>
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">06</span><h4>Application or agent service provider</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Offers a chatbot, coding assistant, or other model powered product.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>Customer support agents, coding services, business assistants</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Application instructions, user access, connected tools, and permissions, depending on its design.</dd></div>
+              </dl>
+            </li>
+            <li class="layer reveal">
+              <div class="layer-head"><span class="num mono">07</span><h4>Safety monitoring or evaluation provider</h4></div>
+              <dl>
+                <div><dt class="mono">Function</dt><dd>Supplies screening, testing, logging, or monitoring and alerting tools.</dd></div>
+                <div><dt class="mono">Examples</dt><dd>Classifier services and evaluation platforms</dd></div>
+                <div><dt class="mono">Capabilities</dt><dd>Scope depends on how it is integrated. It may test, log, or flag, and some may be able block inputs (prompts) or outputs when configured to intervene.</dd></div>
+              </dl>
+            </li>
+          </ol>
+
+          <section class="doc-section reveal" aria-labelledby="t2">
+            <h3 class="sec-title" id="t2"><span class="num mono">02</span>Common deployment arrangements</h3>
+            <p>The arrows illustrate common relationships between actors.</p>
+          </section>
+          <div class="flows">
+            <div class="flow reveal">
+              <h4>Managed model service</h4>
+              <ol class="chain mono" aria-label="Model publisher to Repository to Managed inference provider to Application provider to User">
+                <li>Model publisher</li><li>Repository</li><li>Managed inference provider</li><li>Application provider</li><li>User</li>
+              </ol>
+              <p>The inference provider runs downloaded weights, often on rented GPUs. An application uses its API. A router may connect the application to different inference providers, and safety services may screen interactions along the path.</p>
+            </div>
+            <div class="flow reveal">
+              <h4>Independent operation on rented hardware</h4>
+              <ol class="chain mono" aria-label="Model publisher to Repository to Customer operated model on cloud GPUs to Users">
+                <li>Model publisher</li><li>Repository</li><li>Customer operated model on cloud GPUs</li><li>Users</li>
+              </ol>
+              <p>The customer downloads the weights and operates the model software. The cloud company supplies computing resources. The customer can expose its own API, but that does not make the cloud company a managed inference provider.</p>
+            </div>
+            <div class="flow reveal">
+              <h4>Independent operation on user-owned hardware</h4>
+              <ol class="chain mono" aria-label="Model publisher to Downloaded weights and inference software to Laptop or user-owned servers">
+                <li>Model publisher</li><li>Downloaded weights and inference software</li><li>Laptop or user-owned servers</li>
+              </ol>
+              <p>The user operates the model without an ongoing model hosting service. External services may still be involved if the application connects to search, email, payments, or other tools.</p>
+            </div>
+          </div>
+
+          <section class="doc-section reveal" aria-labelledby="t3">
+            <h3 class="sec-title" id="t3"><span class="num mono">03</span>Policy considerations</h3>
+          </section>
+          <div class="blocks">
+            <div class="block reveal">
+              <h4>Software publishers are not necessarily service operators</h4>
+              <p>The original developer of a model may not provide any further service to end users, or they could additionally publish inference software, an agent framework, or a classifier that others download and operate. Publishing those tools does not mean the developer hosts, observes, or controls the resulting activity. A company offering both downloadable software and hosted services must be assessed separately in each role.</p>
+            </div>
+            <div class="block reveal">
+              <h4>Different service provider activities must be distinguished</h4>
+              <p>Hosting files for download, renting a GPU, and operating a model API provide different information and different abilities to intervene. An API is a communication interface, not proof of third party hosting: independently operated models can also expose local or internal APIs. Different roles must be distinguished: distribution, infrastructure, inference operation, routing, and application operation are different activities.</p>
+            </div>
+            <div class="block block-final reveal">
+              <h4>Responsibilities should flow from control and conduct</h4>
+              <p>Obligation and liability standards should depend on the relevant actor’s access to information, practical control, and ability to implement the measure. An infrastructure provider does not have the same visibility or safeguards available to a managed inference or application operator.</p>
+            </div>
+          </div>
+
+          <!-- Footnotes -->
+          <ol class="footnotes reveal">
+            <li id="sp-fn1">“Open models” are AI models whose trained weights are publicly available for others to download, run, adapt, or build on, including open source models. Many open models also share training data, code, or recipes. Open models differ from closed models, but still may be owned and licensed by their developer. <a href="#sp-ref1" aria-label="Back to text">↩</a></li>
+            <li id="sp-fn2">Examples illustrate service categories, but actual control and visibility into user conduct is fact-specific to the set up. Many service providers perform the same services for closed models. One company may perform several roles. A user can independently deploy a model and therefore, not rely on any service providers. <a href="#sp-ref2" aria-label="Back to text">↩</a></li>
+          </ol>
+
+          <div class="download reveal">
+            <p>Prefer a copy to keep or share? Download the full document.</p>
+            <a class="pill-btn mono" href="DEF-Open-Model-AI-Service-Providers.pdf" download>
+              Download PDF (188 KB)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+            </a>
+          </div>
+          <a class="next-doc reveal" href="#open-models" data-doc="open-models" data-scroll>
+            <span><small class="mono">Also in educational materials</small><strong>Open Models in AI: What They Are and Why They Matter</strong></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </article>
       </div>
     </section>
@@ -559,10 +881,12 @@
         <p class="footer-tag"><strong>OpenModels.org</strong> Powered by DEF</p>
       </div>
       <nav class="footer-side mono on-dark" aria-label="Footer">
-        <a href="#one-pager">One-pager</a>
-        <a href="DEF-Open-Models-One-Pager.pdf" download>Download PDF</a>
+        <a href="#open-models" data-doc="open-models" data-scroll>Open Models in AI: What They Are and Why They Matter</a>
+        <a href="#service-providers" data-doc="service-providers" data-scroll>Service Providers in the Open Model AI Stack</a>
         <!-- Link to your main homepage -->
         <a href="https://www.defieducationfund.org/">Visit our main homepage <span aria-hidden="true">↗</span></a>
+        <!-- Donation button -->
+        <a class="support-btn" href="https://www.defieducationfund.org/donate/">Support DEF <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
     <div class="footer-bar mono">
@@ -612,6 +936,89 @@
         document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el); });
       }
 
+    })();
+
+    /* ---- EDUCATIONAL MATERIALS: switch between documents ----
+       Each document is an <article class="doc"> with an id. Links with
+       data-doc="that-id" switch to it; data-scroll also scrolls to it.
+       DOCS sets the page headline, browser-tab title and PDF for each one. */
+    (function () {
+      var DOCS = {
+        'open-models': {
+          headline: 'What are <em>Open Models</em>?',
+          title: 'What are Open Models? | OpenModels.org',
+          pdf: 'DEF-Open-Models-One-Pager.pdf',
+          pdfLabel: 'Download the Open Models in AI: What They Are and Why They Matter PDF'
+        },
+        'service-providers': {
+          headline: '<em>Service Providers</em> in the Open Model AI Stack',
+          title: 'Service Providers in the Open Model AI Stack | OpenModels.org',
+          pdf: 'DEF-Open-Model-AI-Service-Providers.pdf',
+          pdfLabel: 'Download the Service Providers in the Open Model AI Stack PDF'
+        }
+      };
+      var articles = document.querySelectorAll('article.doc');
+      var h1 = document.getElementById('page-title');
+      var read = document.getElementById('launch-read');
+      var pdf = document.getElementById('launch-pdf');
+      if (!articles.length || !h1) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function closeMenus(except) {
+        document.querySelectorAll('details.dd[open], details.mnav[open]').forEach(function (d) {
+          if (d !== except) d.open = false;
+        });
+      }
+      function show(id, scroll) {
+        if (!DOCS[id]) return;
+        articles.forEach(function (a) { a.hidden = a.id !== id; });
+        h1.innerHTML = DOCS[id].headline;
+        document.title = DOCS[id].title;
+        document.querySelectorAll('a[data-doc]').forEach(function (l) {
+          if (l.closest('.next-doc')) return;
+          l.setAttribute('aria-current', l.getAttribute('data-doc') === id ? 'true' : 'false');
+        });
+        if (read) read.setAttribute('href', '#' + id);
+        if (pdf) { pdf.setAttribute('href', DOCS[id].pdf); pdf.setAttribute('aria-label', DOCS[id].pdfLabel); }
+        if (scroll) document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[data-doc]');
+        if (link) {
+          e.preventDefault();
+          var id = link.getAttribute('data-doc');
+          show(id, link.hasAttribute('data-scroll'));
+          try { history.replaceState(null, '', '#' + id); } catch (err) {}
+          closeMenus();
+          return;
+        }
+        // clicking anywhere else closes open menus
+        document.querySelectorAll('details.dd[open], details.mnav[open]').forEach(function (d) {
+          if (!d.contains(e.target)) d.open = false;
+        });
+      });
+      // only one dropdown open at a time
+      document.querySelectorAll('details.dd, details.mnav').forEach(function (d) {
+        d.addEventListener('toggle', function () { if (d.open) closeMenus(d); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var open = document.querySelector('details.dd[open], details.mnav[open]');
+        if (open) { open.open = false; open.querySelector('summary').focus(); }
+      });
+      // close a menu after choosing a download
+      document.querySelectorAll('.dd-panel a[download], .mnav-panel a[download]').forEach(function (a) {
+        a.addEventListener('click', function () { setTimeout(closeMenus, 0); });
+      });
+      // the "Read" button and other #links to a document
+      window.addEventListener('hashchange', function () {
+        var id = location.hash.slice(1);
+        if (DOCS[id]) show(id, true);
+      });
+
+      var start = location.hash.slice(1);
+      show(DOCS[start] ? start : 'open-models', !!DOCS[start]);
     })();
 
     /* ---- TERMINAL (decorative) ----
