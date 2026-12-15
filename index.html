@@ -514,6 +514,92 @@
       .block, .block-final { border: 0; padding: 0 0 1rem; background: none; color: #000; }
       .block-final h4 { color: #000; }
     }
+
+    /* ============================================================
+       SEE HOW OPEN MODELS ARE USED EVERY DAY
+       ============================================================ */
+    .adopters { padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--line); background: var(--paper); }
+    .adopters-head { max-width: var(--read-width); }
+    .adopters-head h2 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -0.02em; line-height: 1.05; margin: 1.75rem 0 1.25rem; }
+    .adopters-sub { font: 300 clamp(1.2rem, 2.2vw, 1.5rem)/1.45 var(--font-head); color: var(--ink); margin: 0 0 2rem; }
+
+    .filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .chip { cursor: pointer; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--text); font: 500 .6875rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+    .chip:hover { border-color: var(--brand-slate); color: var(--ink); }
+    .chip[aria-pressed="true"] { background: var(--brand-navy); border-color: var(--brand-navy); color: var(--white); }
+
+    .group { margin-top: 2.5rem; padding-top: 2.25rem; border-top: 2px solid var(--brand-navy); }
+    .group[hidden] { display: none; }
+    .group-title { display: flex; align-items: baseline; gap: .9rem; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+    .group-title .num { font-size: .8rem; color: var(--brand-teal-deep); transform: translateY(-.35em); }
+    .group-intro { margin: .6rem 0 0; max-width: var(--read-width); }
+    .sector-title { display: flex; align-items: baseline; gap: .9rem; font: 400 clamp(1.2rem, 2.2vw, 1.45rem)/1.25 var(--font-head); color: var(--ink); padding-top: 1.5rem; margin: 1.75rem 0 1rem; border-top: 1px solid var(--line); }
+    .sector-count { margin-left: auto; font-size: .6875rem; color: var(--text); }
+    .co-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .co { background: var(--white); padding: 1.25rem 1.3rem 1.1rem; display: flex; flex-direction: column; border-top: 2px solid var(--brand-sky); }
+    .co h5 { margin: 0; font: 400 1.25rem/1.2 var(--font-head); color: var(--ink); }
+    .co-model { margin: .55rem 0 .6rem; font-size: .6875rem; line-height: 1.5; color: var(--brand-teal-deep); }
+    .co-model span { display: inline-block; margin-right: .35rem; padding: .15rem .4rem; border-radius: 3px; background: var(--paper-2); color: var(--brand-slate); }
+    .co-desc { margin: 0 0 1rem; font-size: .9375rem; line-height: 1.55; flex: 1; }
+    .co-case { border-top-color: var(--accent); background: #FAFBFD; }
+    .co-case h5 { margin-bottom: .6rem; }
+    .co-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .co-tools { margin: 0; font-size: .875rem; line-height: 1.6; }
+    .co-tools .mono { display: block; margin-bottom: .3rem; font-size: .625rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text); }
+    .co-tools a { color: var(--brand-teal-deep); }
+    .co-study { background: var(--brand-navy); border-top: 3px solid var(--brand-sky); color: #DCE3EE; padding: 1.5rem 1.5rem 1.3rem; }
+    .co-study h5 { color: var(--white); font-size: 1.4rem; }
+    .study-label { align-self: flex-start; margin: 0 0 .7rem; padding: .25rem .5rem; border-radius: 3px; background: var(--brand-sky); color: var(--brand-navy); font-size: .625rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .study-who { margin: .35rem 0 .75rem; font-size: .875rem; color: var(--brand-sky); }
+    .co-fact { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid var(--brand-teal-deep); background: var(--white); font-size: .875rem; line-height: 1.5; }
+    .co-fact .co-src { display: inline-flex; margin-left: .25rem; white-space: nowrap; }
+    .study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .co-study .study-who { margin-bottom: 1.1rem; }
+    .study-toggle { margin-top: auto; align-self: flex-start; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .75rem; border: 1px solid rgba(109,180,226,.55); border-radius: 999px; background: transparent; color: var(--brand-sky); font: 500 .6875rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+    .study-toggle::after { content: "+"; font-size: .9rem; line-height: 1; }
+    .study-toggle[aria-expanded="true"] { background: var(--brand-sky); border-color: var(--brand-sky); color: var(--brand-navy); }
+    .study-toggle[aria-expanded="true"]::after { content: "−"; }
+    .study-toggle:hover { background: rgba(109,180,226,.12); color: var(--white); }
+    .study-toggle[aria-expanded="true"]:hover { background: var(--white); color: var(--brand-navy); }
+    .study-toggle:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+    .study-toggle .when-open, .study-toggle[aria-expanded="true"] .when-closed { display: none; }
+    .study-toggle[aria-expanded="true"] .when-open { display: inline; }
+    .study-panel { grid-column: 1 / -1; background: var(--brand-navy); color: #DCE3EE; padding: 1.4rem 1.5rem 1.3rem; border-left: 3px solid var(--brand-sky); }
+    .study-panel[hidden] { display: none; }
+    .study-panel .co-desc { color: #DCE3EE; max-width: var(--read-width); }
+    .study-panel-kicker { margin: 0 0 .6rem; font-size: .625rem; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-sky); }
+    .study-panel .co-model { margin-top: 0; color: #DCE3EE; }
+    .study-panel .co-model span { background: rgba(255,255,255,.12); color: var(--white); }
+    .study-panel .co-src { color: var(--brand-sky); }
+    @media (max-width: 600px) {
+      .study-grid { grid-template-columns: 1fr; }
+      .study-grid > * { order: var(--o); }
+    }
+    .study-src { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+    .neutral-note { margin: 3rem 0 0; padding: 1rem 1.25rem; max-width: var(--read-width); background: var(--white); border-left: 2px solid var(--brand-slate); font-size: .875rem; line-height: 1.55; }
+    .neutral-note p { margin: 0 0 .5rem; }
+    .neutral-note p:last-child { margin: 0; }
+    .neutral-note strong { color: var(--ink); font-weight: 600; }
+    .co-src { align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; font-size: .6875rem; line-height: 1.4; text-decoration: none; color: var(--brand-teal-deep); }
+    .co-src:hover { text-decoration: underline; }
+    .co-src svg { width: .8rem; height: .8rem; flex-shrink: 0; }
+
+    /* "Who makes these models" strip */
+    .makers { margin-top: 3rem; padding-top: 2.25rem; border-top: 2px solid var(--brand-navy); }
+    .makers-head { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.015em; color: var(--ink); margin: 0 0 1.25rem; }
+    .makers-list + .makers-title { margin-top: 1.5rem; }
+    .makers-title { font: 500 .6875rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text); margin: 0 0 .9rem; }
+    .makers-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .makers-list a { display: inline-flex; align-items: baseline; gap: .45rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--white); text-decoration: none; color: var(--ink); font-size: .875rem; }
+    .makers-list a:hover { border-color: var(--brand-slate); }
+    .makers-list strong { font-weight: 500; }
+    .makers-list .mono { font-size: .625rem; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-teal-deep); }
+
+    .adopters-note p { margin: 0 0 .6rem; }
+    .adopters-note { margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--text); max-width: var(--read-width); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 900px) { .co-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .co-grid { grid-template-columns: 1fr; } }
   </style>
 
   <!-- ============================================================
@@ -563,6 +649,7 @@
               </ul>
             </details>
           </li>
+          <li><a href="#everyday-uses">Everyday uses</a></li>
           <li><a href="https://www.defieducationfund.org/">DEF ↗</a></li>
         </ul>
       </nav>
@@ -574,6 +661,7 @@
           <p class="mono">Educational materials</p>
           <a href="#open-models" data-doc="open-models" data-scroll>Open Models in AI: What They Are and Why They Matter</a>
           <a href="#service-providers" data-doc="service-providers" data-scroll>Service Providers in the Open Model AI Stack</a>
+          <a href="#everyday-uses">See how open models are used every day</a>
           <p class="mono">Download</p>
           <a href="DEF-Open-Models-One-Pager.pdf" download>Open Models in AI: What They Are and Why They Matter (PDF)</a>
           <a href="DEF-Open-Model-AI-Service-Providers.pdf" download>Service Providers in the Open Model AI Stack (PDF)</a>
@@ -869,6 +957,335 @@
         </article>
       </div>
     </section>
+
+    <!-- ===================== SEE HOW OPEN MODELS ARE USED EVERY DAY =====================
+         Always visible, whichever document is selected. Shareable link:
+         https://openmodels.org/#everyday-uses
+         Three groups (Everyday people, Businesses, Research institutions).
+         Each example is one <li class="co"> card. Sources: the organization's own
+         page, or a major outlet quoting the company on the record. -->
+    <section class="adopters" id="everyday-uses" aria-labelledby="adopters-title">
+      <div class="container">
+        <div class="adopters-head">
+          <div class="label mono"><span>Open models in practice</span><span>Everyday uses</span></div>
+          <h2 id="adopters-title">See how open models are used every day</h2>
+          <p class="adopters-sub">Open models are already part of daily life. People run them on their own phones and computers, businesses build them into their products and operations, and universities and national labs use them for research.</p>
+        </div>
+
+        <div class="filter" role="group" aria-label="Show examples from" hidden>
+          <button type="button" class="chip mono" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip mono" data-filter="everyday" aria-pressed="false">Everyday people</button>
+          <button type="button" class="chip mono" data-filter="business" aria-pressed="false">Businesses</button>
+          <button type="button" class="chip mono" data-filter="research" aria-pressed="false">Research institutions</button>
+        </div>
+
+          <section class="group" data-group="everyday" aria-labelledby="grp-everyday">
+            <h3 class="group-title" id="grp-everyday"><span class="num mono">01</span>Everyday people</h3>
+            <p class="group-intro">People can run open models on their own phones and computers, and public-interest groups use them to serve the public.</p>
+            <div class="sector">
+              <h4 class="sector-title">What people can do with open models</h4>
+              <ul class="co-grid co-grid-2">
+                <li class="co co-case">
+                  <h5>Keep your conversations private</h5>
+                  <p class="co-desc">People and businesses want to keep their information private, whether for personal reasons or to follow privacy laws like HIPAA, which protects health records. Open models give you the power to run AI on your own phone or computer, so your questions and files stay on your device instead of going to an online service.</p>
+                  <p class="co-tools"><span class="mono">Tools that can do this</span><a href="https://github.com/google-ai-edge/gallery" target="_blank" rel="noopener">Google AI Edge Gallery<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://github.com/mozilla-ai/llamafile" target="_blank" rel="noopener">llamafile (Mozilla.ai)<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://lmstudio.ai" target="_blank" rel="noopener">LM Studio<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://ollama.com" target="_blank" rel="noopener">Ollama<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </li>
+                <li class="co co-case">
+                  <h5>Use AI without an internet connection</h5>
+                  <p class="co-desc">Once a person downloads an open model, it runs on the device itself without an internet connection, so they can keep working on a plane, on a hike or anywhere without a signal.</p>
+                  <p class="co-tools"><span class="mono">Tools that can do this</span><a href="https://github.com/google-ai-edge/gallery" target="_blank" rel="noopener">Google AI Edge Gallery<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://github.com/mozilla-ai/llamafile" target="_blank" rel="noopener">llamafile (Mozilla.ai)<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://lmstudio.ai" target="_blank" rel="noopener">LM Studio<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://ollama.com" target="_blank" rel="noopener">Ollama<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </li>
+                <li class="co co-case">
+                  <h5>Cut costs and stay in control</h5>
+                  <p class="co-desc">Open models are free to download, so people and businesses can run them on their own computers instead of paying for every use. Because they keep their own copy, they decide how the model is used, can adapt it to their needs, and are not affected if a provider raises prices or shuts down a service.</p>
+                  <p class="co-fact">Research by MIT and Georgia Tech found open models reach about 90% of closed models&#x27; performance at release while costing users, on average, about one-sixth as much. <a class="co-src mono" href="https://mitsloan.mit.edu/ideas-made-to-matter/ai-open-models-have-benefits-so-why-arent-they-more-widely-used" target="_blank" rel="noopener">MIT Sloan, 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                  <p class="co-tools"><span class="mono">Tools that can do this</span><a href="https://github.com/google-ai-edge/gallery" target="_blank" rel="noopener">Google AI Edge Gallery<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://github.com/mozilla-ai/llamafile" target="_blank" rel="noopener">llamafile (Mozilla.ai)<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://lmstudio.ai" target="_blank" rel="noopener">LM Studio<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://ollama.com" target="_blank" rel="noopener">Ollama<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </li>
+                <li class="co co-case">
+                  <h5>Read in your own language</h5>
+                  <p class="co-desc">Models speak every language. People can use open models to do research in multiple spoken languages or code their own projects without an engineering background.</p>
+                  <p class="co-tools"><span class="mono">Example</span><a href="https://www.mediawiki.org/wiki/MinT" target="_blank" rel="noopener">Wikimedia Foundation (MinT)<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Spotlights</h4>
+            <div class="study-grid">
+              <article class="co co-study" style="--o:1">
+                <p class="study-label mono">Spotlight</p>
+                <h5 id="spot-1-title">Captions that open a library&#x27;s videos to everyone</h5>
+                <p class="study-who">Northeastern University Library, Boston</p>
+                <button type="button" class="study-toggle mono" aria-expanded="false" aria-controls="spot-1" hidden><span class="when-closed">Read more</span><span class="when-open">Show less</span><span class="visually-hidden"> about this spotlight</span></button>
+              </article>
+              <article class="co co-study" style="--o:3">
+                <p class="study-label mono">Spotlight</p>
+                <h5 id="spot-2-title">Help with hard diagnoses, without patient data leaving the hospital</h5>
+                <p class="study-who">Harvard Medical School</p>
+                <button type="button" class="study-toggle mono" aria-expanded="false" aria-controls="spot-2" hidden><span class="when-closed">Read more</span><span class="when-open">Show less</span><span class="visually-hidden"> about this spotlight</span></button>
+              </article>
+              <div class="study-panel" id="spot-1" role="region" aria-labelledby="spot-1-title" style="--o:2">
+                <p class="study-panel-kicker mono">Northeastern University Library, Boston</p>
+                <p class="co-desc">The library holds a growing archive of lectures, events and oral histories that needed captions. Staff now run an open speech model on the library&#x27;s own server to draft captions, which cut captioning time in half. The captions help deaf and hard-of-hearing visitors, people learning English, researchers reviewing interviews and anyone watching in a noisy place.</p>
+                <p class="co-model mono"><span>Model</span> Whisper (OpenAI), run as WhisperX</p>
+                <div class="study-src">
+                <a class="co-src mono" href="https://librarynews.northeastern.edu/?p=276801" target="_blank" rel="noopener">Northeastern University Library, Aug 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+              </div>
+              <div class="study-panel" id="spot-2" role="region" aria-labelledby="spot-2-title" style="--o:4">
+                <p class="study-panel-kicker mono">Harvard Medical School</p>
+                <p class="co-desc">In a study funded by the National Institutes of Health, researchers gave an open model 92 difficult cases published in the New England Journal of Medicine. It performed on par with a leading closed model. Because an open model can run on a hospital&#x27;s own computers, doctors could use this kind of tool while patient records stay in-house.</p>
+                <p class="co-model mono"><span>Model</span> Llama 3.1 405B (Meta)</p>
+                <div class="study-src">
+                <a class="co-src mono" href="https://hms.harvard.edu/news/open-source-ai-matches-top-proprietary-llm-solving-tough-medical-cases" target="_blank" rel="noopener">Harvard Medical School, Mar 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a class="co-src mono" href="https://jamanetwork.com/journals/jama-health-forum/fullarticle/2831206" target="_blank" rel="noopener">JAMA Health Forum study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+
+          <section class="group" data-group="business" aria-labelledby="grp-business">
+            <h3 class="group-title" id="grp-business"><span class="num mono">02</span>Businesses</h3>
+            <p class="group-intro">How US companies use open models in their work, by sector.</p>
+            <div class="sector">
+              <h4 class="sector-title">Financial services<span class="sector-count mono">3 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>Capital One</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama (Meta)</p>
+                  <p class="co-desc">Customized Meta&#x27;s open Llama model with its own data to build Chat Concierge, an assistant that helps car buyers and dealers through the buying process.</p>
+                  <a class="co-src mono" href="https://www.capitalone.com/tech/ai/future-of-ai-car-dealerships-shopping/" target="_blank" rel="noopener">Capital One, Mar 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>BNY</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama (Meta), Mistral</p>
+                  <p class="co-desc">Trains its own AI systems starting from open base models such as Llama and Mistral, alongside the proprietary models it uses.</p>
+                  <a class="co-src mono" href="https://fortune.com/2025/06/26/ai-banking-bny-eliza-personal-information/" target="_blank" rel="noopener">Fortune, Jun 2025 (BNY executive on record) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Bridgewater Associates</h5>
+                  <p class="co-model mono"><span>Uses</span> Qwen3 (Alibaba)</p>
+                  <p class="co-desc">Fine-tuned an open-weight model on its investors&#x27; expert judgments so it can sort and filter financial documents the way its own analysts would.</p>
+                  <a class="co-src mono" href="https://www.bridgewater.com/aia-labs/learning-to-replicate-expert-judgment-in-financial-tasks" target="_blank" rel="noopener">Bridgewater, Jun 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Healthcare<span class="sector-count mono">2 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>KeyCare</h5>
+                  <p class="co-model mono"><span>Uses</span> Nemotron (NVIDIA)</p>
+                  <p class="co-desc">Runs an NVIDIA Nemotron model in production to power the AI agent that takes patient intake for its virtual care visits.</p>
+                  <a class="co-src mono" href="https://www.businesswire.com/news/home/20260324957280/en" target="_blank" rel="noopener">KeyCare, Mar 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Mass General Brigham</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama, Gemma, gpt-oss</p>
+                  <p class="co-desc">Tested models running on the hospital&#x27;s own servers to flag urgent patient portal messages, so patient data never has to leave the hospital.</p>
+                  <a class="co-src mono" href="https://www.eurekalert.org/news-releases/1154289" target="_blank" rel="noopener">Mass General Brigham, 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Retail, travel and delivery<span class="sector-count mono">5 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>Airbnb</h5>
+                  <p class="co-model mono"><span>Uses</span> Qwen (Alibaba)</p>
+                  <p class="co-desc">Relies heavily on Alibaba&#x27;s Qwen models, among others, to answer guests and hosts through its AI customer service agent.</p>
+                  <a class="co-src mono" href="https://fortune.com/2025/10/21/brian-chesky-openai-tools-not-ready/" target="_blank" rel="noopener">Fortune, Oct 2025 (Airbnb CEO on record) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Walmart</h5>
+                  <p class="co-model mono"><span>Uses</span> Smaller open models</p>
+                  <p class="co-desc">Distills knowledge from large models into smaller open-source models that fill in and check product details across its catalog at lower cost.</p>
+                  <a class="co-src mono" href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/using-llms-to-manage-product-catalogs.html" target="_blank" rel="noopener">Walmart Global Tech, May 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>eBay</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama (Meta)</p>
+                  <p class="co-desc">Continued training Llama models on large amounts of e-commerce data to build its own e-Llama models for buying and selling tasks.</p>
+                  <a class="co-src mono" href="https://innovation.ebayinc.com/stories/scaling-large-language-models-for-e-commerce-the-development-of-a-llama-based-customized-llm-for-e-commerce/" target="_blank" rel="noopener">eBay, Jan 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Instacart</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama 3 8B (Meta)</p>
+                  <p class="co-desc">Fine-tuned an open-source Llama model to understand what shoppers mean when they type a search, so results match what they want.</p>
+                  <a class="co-src mono" href="https://company.instacart.com/tech-innovation/building-the-intent-engine-how-instacart-is-revamping-query-understanding-with-llms" target="_blank" rel="noopener">Instacart, Nov 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Uber</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama (Meta), Mixtral</p>
+                  <p class="co-desc">Fine-tunes open-source models on its own training platform, for example to tag menu items and understand searches on Uber Eats.</p>
+                  <a class="co-src mono" href="https://www.uber.com/blog/open-source-and-in-house-how-uber-optimizes-llm-training/" target="_blank" rel="noopener">Uber, Apr 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Telecom, media and software<span class="sector-count mono">3 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>AT&amp;T</h5>
+                  <p class="co-model mono"><span>Builds</span> Open telco models</p>
+                  <p class="co-desc">Trains open models on public telecom documents and data and shares them through the GSMA&#x27;s Open Telco AI initiative to help run networks.</p>
+                  <a class="co-src mono" href="https://about.att.com/blogs/2026/open-telco-ai.html" target="_blank" rel="noopener">AT&amp;T, Mar 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Pinterest</h5>
+                  <p class="co-model mono"><span>Uses</span> Qwen (Alibaba)</p>
+                  <p class="co-desc">Pairs a customized Qwen model with its own data to power Pinterest Assistant, and says open models cut its inference costs by over 90%.</p>
+                  <a class="co-src mono" href="https://fortune.com/2026/11/26/global-businesses-open-weight-ai/" target="_blank" rel="noopener">Fortune, Nov 2026 (Pinterest executive on record) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Cursor</h5>
+                  <p class="co-model mono"><span>Uses</span> Kimi K2.5 (Moonshot AI)</p>
+                  <p class="co-desc">Built its Composer coding models by continuing to train Moonshot AI&#x27;s open Kimi K2.5 model on real coding sessions.</p>
+                  <a class="co-src mono" href="https://cursor.com/en-US/composer" target="_blank" rel="noopener">Cursor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Defense, aerospace and government services<span class="sector-count mono">3 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>Lockheed Martin</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama (Meta)</p>
+                  <p class="co-desc">Its Skunk Works team embedded Llama into an AI pipeline that supports flight simulation and training for US and allied pilots.</p>
+                  <a class="co-src mono" href="https://www.lockheedmartin.com/en-us/news/features/2025/astris-ai-lockheed-martin-trusted-innovation-new-ndustries.html" target="_blank" rel="noopener">Lockheed Martin, 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Booz Allen Hamilton</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama 3.2 (Meta)</p>
+                  <p class="co-desc">Put a fine-tuned Llama model aboard the International Space Station so astronauts can pull answers from technical manuals without an internet connection.</p>
+                  <a class="co-src mono" href="https://www.businesswire.com/news/home/20250425316143/en" target="_blank" rel="noopener">Booz Allen, Apr 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Palantir</h5>
+                  <p class="co-model mono"><span>Uses</span> Nemotron (NVIDIA)</p>
+                  <p class="co-desc">Lets US government agencies train and run NVIDIA Nemotron open models inside secure, air-gapped environments on their own data.</p>
+                  <a class="co-src mono" href="https://www.businesswire.com/news/home/20260629390275/en/Palantir-Launches-Engine-for-Deploying-NVIDIA-Nemotron-Open-Models-in-Sovereign-Environments" target="_blank" rel="noopener">Palantir, Jun 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Cybersecurity<span class="sector-count mono">3 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>Cisco</h5>
+                  <p class="co-model mono"><span>Uses</span> Foundation-sec-8B (Cisco)</p>
+                  <p class="co-desc">Uses its own open-weight security model in its incident response and detection teams to sort alerts, map threats and draft investigation reports.</p>
+                  <a class="co-src mono" href="https://blogs.cisco.com/ai/foundation-sec-8b" target="_blank" rel="noopener">Cisco, Aug 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>CrowdStrike</h5>
+                  <p class="co-model mono"><span>Uses</span> Nemotron (NVIDIA)</p>
+                  <p class="co-desc">Fine-tuned an NVIDIA Nemotron model on its analysts&#x27; real queries so security teams can write threat searches in plain language.</p>
+                  <a class="co-src mono" href="https://www.crowdstrike.com/en-us/blog/crowdstrike-journey-in-customizing-nvidia-nemotron-models/" target="_blank" rel="noopener">CrowdStrike, Jan 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Palo Alto Networks</h5>
+                  <p class="co-model mono"><span>Uses</span> Frontier and open-weight models</p>
+                  <p class="co-desc">Runs open-weight models alongside frontier models in a service that continuously tests customers&#x27; networks for weaknesses.</p>
+                  <a class="co-src mono" href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-delivers-anthropic-s-mythos-and-openai-s-gpt-5-6-to-customers-with-unit-42-continuous-frontier-ai-defense" target="_blank" rel="noopener">Palo Alto Networks, Sep 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="sector">
+              <h4 class="sector-title">Manufacturing and industry<span class="sector-count mono">2 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>Rockwell Automation</h5>
+                  <p class="co-model mono"><span>Uses</span> Nemotron Nano (NVIDIA)</p>
+                  <p class="co-desc">Fine-tuned a small open NVIDIA model so engineers can get AI help in its factory design software on the edge, even offline.</p>
+                  <a class="co-src mono" href="https://www.rockwellautomation.com/en-be/company/news/press-releases/rockwell-automation-to-advance-industrial-intelligence-through-e.html" target="_blank" rel="noopener">Rockwell Automation, Nov 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Caterpillar</h5>
+                  <p class="co-model mono"><span>Uses</span> Riva open speech models (NVIDIA)</p>
+                  <p class="co-desc">Built the Cat AI Assistant with open speech models so equipment operators can ask questions about machines, parts and maintenance by voice.</p>
+                  <a class="co-src mono" href="https://www.caterpillar.com/en/news/corporate-press-releases/h/cat-nvidia-collab.html" target="_blank" rel="noopener">Caterpillar, Jan 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="group" data-group="research" aria-labelledby="grp-research">
+            <h3 class="group-title" id="grp-research"><span class="num mono">03</span>Research institutions</h3>
+            <p class="group-intro">How US universities, national labs and agencies use open models in research and teaching.</p>
+            <div class="sector">
+              <h4 class="sector-title">US universities and national labs<span class="sector-count mono">6 examples</span></h4>
+              <ul class="co-grid">
+                <li class="co">
+                  <h5>UC San Diego</h5>
+                  <p class="co-model mono"><span>Uses</span> gpt-oss (OpenAI), Llama (Meta)</p>
+                  <p class="co-desc">Runs open models on campus servers at the San Diego Supercomputer Center to power TritonGPT, its AI assistant for students, faculty and staff, so university data stays on site.</p>
+                  <a class="co-src mono" href="https://blink.ucsd.edu/technology/ai/tritongpt/release-notes/models.html" target="_blank" rel="noopener">UC San Diego <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Purdue University</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama, Gemma, DeepSeek, gpt-oss and more</p>
+                  <p class="co-desc">Hosts more than 30 open models on its own supercomputers through GenAI Studio, so students and researchers can use AI with sensitive data that stays at Purdue.</p>
+                  <a class="co-src mono" href="https://www.purdue.edu/ai/wp-content/uploads/2026/09/purdue_ai_tools.pdf" target="_blank" rel="noopener">Purdue, Sep 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Stanford University</h5>
+                  <p class="co-model mono"><span>Builds</span> Marin (Stanford)</p>
+                  <p class="co-desc">Its Marin project trains fully open models and publishes the code, data and training logs so other researchers can study and reproduce every step.</p>
+                  <a class="co-src mono" href="https://opensource.googleblog.com/2025/12/training-marin-32b-what-an-open-lab-can-build-with-tpus-jax-and-a-little-persistence.html" target="_blank" rel="noopener">Stanford Marin team on Google&#x27;s blog, Dec 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>Argonne National Laboratory</h5>
+                  <p class="co-model mono"><span>Uses</span> Llama, Gemma, gpt-oss and more</p>
+                  <p class="co-desc">Runs open-weight models on its supercomputers as a shared inference service that scientists use to analyze data, read research papers and write code.</p>
+                  <a class="co-src mono" href="https://www.businesswire.com/news/home/20260526839358/en/Argonne-Launches-First-Large-Scale-AI-Inference-Service-for-Open-Science" target="_blank" rel="noopener">Argonne, May 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>NASA</h5>
+                  <p class="co-model mono"><span>Builds</span> Surya (NASA and IBM)</p>
+                  <p class="co-desc">Released Surya, an open model trained on nine years of Sun observations, so scientists anywhere can use it to forecast solar storms.</p>
+                  <a class="co-src mono" href="https://science.nasa.gov/science-research/artificial-intelligence-model-heliophysics/" target="_blank" rel="noopener">NASA, Aug 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+                <li class="co">
+                  <h5>US Department of Energy</h5>
+                  <p class="co-model mono"><span>Builds</span> Genesis-Science-1 (with Arcee)</p>
+                  <p class="co-desc">Launched the Genesis Open Models initiative to build open-weight models trained on the work of the national laboratories for scientists to run themselves.</p>
+                  <a class="co-src mono" href="https://www.energy.gov/undersecretaryforscience/articles/us-department-energy-launches-genesis-open-models-initiative" target="_blank" rel="noopener">Department of Energy, Aug 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+        <div class="makers">
+          <h3 class="makers-head">Who makes these models available</h3>
+          <h4 class="makers-title mono">US developers that publish open weights (listed alphabetically)</h4>
+          <ul class="makers-list">
+            <li><a href="https://www.aboutamazon.com/news/aws/amazon-ergo" target="_blank" rel="noopener"><strong>Amazon</strong> <span class="mono">Ergo</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://arcee.ai/trinity" target="_blank" rel="noopener"><strong>Arcee AI</strong> <span class="mono">Trinity</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://deepmind.google/models/gemma/" target="_blank" rel="noopener"><strong>Google</strong> <span class="mono">Gemma</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.ibm.com/granite" target="_blank" rel="noopener"><strong>IBM</strong> <span class="mono">Granite</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.llama.com/" target="_blank" rel="noopener"><strong>Meta</strong> <span class="mono">Llama, Muse</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://azure.microsoft.com/en-us/products/phi" target="_blank" rel="noopener"><strong>Microsoft</strong> <span class="mono">Phi</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/" target="_blank" rel="noopener"><strong>NVIDIA</strong> <span class="mono">Nemotron</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://openai.com/index/introducing-gpt-oss/" target="_blank" rel="noopener"><strong>OpenAI</strong> <span class="mono">gpt-oss</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://huggingface.co/reflection/Beam-1.0-501B-A23B" target="_blank" rel="noopener"><strong>Reflection AI</strong> <span class="mono">Beam</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.servicenow.com/blogs/2025/apriel-model-family-frontier-reasoning" target="_blank" rel="noopener"><strong>ServiceNow</strong> <span class="mono">Apriel</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://huggingface.co/thinkingmachines/Inkling" target="_blank" rel="noopener"><strong>Thinking Machines Lab</strong> <span class="mono">Inkling</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          </ul>
+          <h4 class="makers-title mono">Platforms where you can find, download or try open models (listed alphabetically)</h4>
+          <ul class="makers-list">
+            <li><a href="https://github.com" target="_blank" rel="noopener"><strong>GitHub</strong> <span class="mono">Find open-source AI tools</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://huggingface.co/models" target="_blank" rel="noopener"><strong>Hugging Face</strong> <span class="mono">Browse and download open models</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://openrouter.ai/models" target="_blank" rel="noopener"><strong>OpenRouter</strong> <span class="mono">Try many open models in a browser</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="adopters-note">
+          <p><strong>How examples were chosen.</strong> Each business and research example links to the organization's own page or announcement, or to a major news outlet quoting the company on the record, dated 2025 or later. Spotlights describe how a public institution has used or tested an open model and link to that institution's own report. Tools and services listed under Everyday people are publicly available, work with open models from more than one developer, and are offered by US organizations. Tools, developers and platforms are listed alphabetically. This is not a complete list.</p>
+          <p>Inclusion reflects public information only and does not mean an organization endorses DEF or OpenModels.org. DEF does not recommend or endorse any tool, model, developer, platform or company listed here, and the order has no meaning. Last reviewed December 2026.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
@@ -883,6 +1300,7 @@
       <nav class="footer-side mono on-dark" aria-label="Footer">
         <a href="#open-models" data-doc="open-models" data-scroll>Open Models in AI: What They Are and Why They Matter</a>
         <a href="#service-providers" data-doc="service-providers" data-scroll>Service Providers in the Open Model AI Stack</a>
+        <a href="#everyday-uses">See how open models are used every day</a>
         <!-- Link to your main homepage -->
         <a href="https://www.defieducationfund.org/">Visit our main homepage <span aria-hidden="true">↗</span></a>
         <!-- Donation button -->
@@ -1066,6 +1484,43 @@
       }
       screen.innerHTML = '<span class="tl" style="--i:0"><span class="cursor"></span></span>';
       setTimeout(function () { play(0, 0); }, 700);
+    })();
+
+    /* ---- Group filter for "See how open models are used every day" ---- */
+    (function () {
+      var bar = document.querySelector('.adopters .filter');
+      if (bar) bar.hidden = false;
+      var chips = document.querySelectorAll('.adopters .chip');
+      var groups = document.querySelectorAll('.adopters .group');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = chip.getAttribute('data-filter');
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+          groups.forEach(function (g) { g.hidden = f !== 'all' && g.getAttribute('data-group') !== f; });
+        });
+      });
+      // close open menus after choosing this section
+      document.querySelectorAll('a[href="#everyday-uses"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          document.querySelectorAll('details.mnav[open], details.dd[open]').forEach(function (d) { d.open = false; });
+        });
+      });
+    })();
+    /* ---- Spotlights: one panel open at a time ---- */
+    (function () {
+      var toggles = document.querySelectorAll('.adopters .study-toggle');
+      toggles.forEach(function (t) {
+        t.hidden = false;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = true;
+        t.addEventListener('click', function () {
+          var opening = t.getAttribute('aria-expanded') !== 'true';
+          toggles.forEach(function (o) {
+            var on = opening && o === t;
+            o.setAttribute('aria-expanded', on ? 'true' : 'false');
+            document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+          });
+        });
+      });
     })();
   </script>
 </body>
