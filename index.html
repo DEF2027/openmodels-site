@@ -553,7 +553,7 @@
     .study-who { margin: .35rem 0 .75rem; font-size: .875rem; color: var(--brand-sky); }
     .co-fact { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid var(--brand-teal-deep); background: var(--white); font-size: .875rem; line-height: 1.5; }
     .co-fact .co-src { display: inline-flex; margin-left: .25rem; white-space: nowrap; }
-    .study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .study-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
     .co-study .study-who { margin-bottom: 1.1rem; }
     .study-toggle { margin-top: auto; align-self: flex-start; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .75rem; border: 1px solid rgba(109,180,226,.55); border-radius: 999px; background: transparent; color: var(--brand-sky); font: 500 .6875rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
     .study-toggle::after { content: "+"; font-size: .9rem; line-height: 1; }
@@ -571,7 +571,7 @@
     .study-panel .co-model { margin-top: 0; color: #DCE3EE; }
     .study-panel .co-model span { background: rgba(255,255,255,.12); color: var(--white); }
     .study-panel .co-src { color: var(--brand-sky); }
-    @media (max-width: 600px) {
+    @media (max-width: 900px) {
       .study-grid { grid-template-columns: 1fr; }
       .study-grid > * { order: var(--o); }
     }
@@ -1023,6 +1023,12 @@
                 <p class="study-who">Harvard Medical School</p>
                 <button type="button" class="study-toggle mono" aria-expanded="false" aria-controls="spot-2" hidden><span class="when-closed">Read more</span><span class="when-open">Show less</span><span class="visually-hidden"> about this spotlight</span></button>
               </article>
+              <article class="co co-study" style="--o:5">
+                <p class="study-label mono">Spotlight</p>
+                <h5 id="spot-3-title">Earlier warnings before hurricanes reach land</h5>
+                <p class="study-who">National Hurricane Center and Google DeepMind</p>
+                <button type="button" class="study-toggle mono" aria-expanded="false" aria-controls="spot-3" hidden><span class="when-closed">Read more</span><span class="when-open">Show less</span><span class="visually-hidden"> about this spotlight</span></button>
+              </article>
               <div class="study-panel" id="spot-1" role="region" aria-labelledby="spot-1-title" style="--o:2">
                 <p class="study-panel-kicker mono">Northeastern University Library, Boston</p>
                 <p class="co-desc">The library holds a growing archive of lectures, events and oral histories that needed captions. Staff now run an open speech model on the library&#x27;s own server to draft captions, which cut captioning time in half. The captions help deaf and hard-of-hearing visitors, people learning English, researchers reviewing interviews and anyone watching in a noisy place.</p>
@@ -1038,6 +1044,15 @@
                 <div class="study-src">
                 <a class="co-src mono" href="https://hms.harvard.edu/news/open-source-ai-matches-top-proprietary-llm-solving-tough-medical-cases" target="_blank" rel="noopener">Harvard Medical School, Mar 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
                 <a class="co-src mono" href="https://jamanetwork.com/journals/jama-health-forum/fullarticle/2831206" target="_blank" rel="noopener">JAMA Health Forum study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+              </div>
+              <div class="study-panel" id="spot-3" role="region" aria-labelledby="spot-3-title" style="--o:6">
+                <p class="study-panel-kicker mono">National Hurricane Center and Google DeepMind</p>
+                <p class="co-desc">During the 2025 hurricane season, the National Hurricane Center used an AI forecasting model built with Google DeepMind as one guide alongside its traditional tools, including for Hurricane Melissa. On average, the model&#x27;s three-day forecasts are as accurate as earlier models were at two days, which gives forecasters about an extra day of warning. In August 2026, Google DeepMind released the model with open weights, so forecasters and researchers anywhere can run and adapt it.</p>
+                <p class="co-model mono"><span>Model</span> WeatherNext 2 and WeatherNext Cyclones (Google DeepMind)</p>
+                <div class="study-src">
+                <a class="co-src mono" href="https://www.weather.gov/news/261102-AI-Hurricane-Forecasting" target="_blank" rel="noopener">National Weather Service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a class="co-src mono" href="https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/" target="_blank" rel="noopener">Google DeepMind, Aug 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
                 </div>
               </div>
             </div>
